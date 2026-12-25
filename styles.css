@@ -5,3 +5,19 @@
 .page-hero{padding:88px 0 82px;background:radial-gradient(circle at 82% 35%,#eef3ff 0,transparent 34%),linear-gradient(120deg,#fff 55%,#f8faff)}
 .page-hero h1{margin-bottom:18px}
 .page-hero .hero-intro{max-width:650px}
+
+/* Portfolio project cards */
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.project-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:15px}
+.project-visual{min-height:190px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#19366f,#315ee8);color:#fff}
+.project-visual span{font-size:10px;letter-spacing:2px;font-weight:800;color:#c6d5ff}
+.project-visual strong{font:800 clamp(24px,3vw,34px)/1.15 Manrope,sans-serif;letter-spacing:-1px}
+.project-visual small{font-size:11px;color:#d9e3ff}
+.project-content{padding:25px}
+.project-status{display:inline-block;padding:5px 9px;border-radius:30px;background:#edf2ff;color:var(--blue);font-size:10px;font-weight:800}
+.project-content h3{font-size:21px;letter-spacing:-.6px;margin:14px 0 8px}
+.project-content p{font-size:13px;line-height:1.8;color:var(--muted)}
+.project-tags{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 22px}
+.project-tag{padding:5px 9px;background:var(--pale);border-radius:5px;color:#566176;font-size:10px;font-weight:700}
+.project-links{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:800px){.project-grid{grid-template-columns:1fr}}
