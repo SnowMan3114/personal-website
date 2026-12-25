@@ -21,3 +21,48 @@
 .project-tag{padding:5px 9px;background:var(--pale);border-radius:5px;color:#566176;font-size:10px;font-weight:700}
 .project-links{display:flex;gap:22px;flex-wrap:wrap}
 @media(max-width:800px){.project-grid{grid-template-columns:1fr}}
+
+
+/* Sir Snow modern colourful portfolio theme */
+:root{--navy:#17143b;--blue:#5b4bff;--blue-dark:#4030d8;--ink:#242044;--muted:#6d6988;--pale:#f5f2ff;--line:#e8e2fa;--white:#fff;--pink:#ff5fa2;--cyan:#24c6dc;--orange:#ffad5c}
+body{color:var(--ink);background:#fff;font-family:"DM Sans",sans-serif}
+.site-header{background:rgba(255,255,255,.88);border-bottom:1px solid #eee8ff;box-shadow:0 8px 30px #3520780a}
+.brand-mark{background:linear-gradient(135deg,#6457ff,#ff5fa2);box-shadow:0 7px 18px #6457ff35;border-radius:12px}
+.brand-dot{color:var(--pink)}
+.nav-links{color:#615b7e}
+.nav-links a:hover,.nav-links a.active,.text-link:hover{color:var(--blue)}
+.nav-links .nav-contact{border:0;background:linear-gradient(110deg,#5b4bff,#a34cff);color:#fff!important;border-radius:999px;padding:11px 21px;box-shadow:0 8px 18px #7655e533}
+.hero,.page-hero{background:radial-gradient(ellipse at 82% 18%,#ffe5f1 0,transparent 30%),radial-gradient(ellipse at 12% 85%,#e4faff 0,transparent 34%),linear-gradient(125deg,#fbfaff 0%,#f4f0ff 52%,#fff8fc 100%)}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#b9aaff35;filter:blur(4px);left:-100px;top:35px}
+h1,h2,h3{color:#211b4b}
+h1 span,h2 span{background:linear-gradient(95deg,#5b4bff 8%,#b14bda 55%,#ff5fa2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#6a4df5}
+.eyebrow-line{background:linear-gradient(90deg,#5b4bff,#ff5fa2)}
+.button{border-radius:999px;padding:15px 23px}
+.button-primary{background:linear-gradient(110deg,#5b4bff,#a34cff 60%,#ed58a4);box-shadow:0 12px 26px #7955e83d}
+.button-primary:hover{background:linear-gradient(110deg,#4938e9,#8a3cdb 60%,#db438e)}
+.button-light{border-radius:999px}
+.art-card{background:linear-gradient(145deg,#5b4bff 0%,#843fe0 52%,#ed5caa 100%);border-radius:28px;box-shadow:0 30px 70px #6b49c54a}
+.art-card em{color:#ffe0f0}
+.art-orbit{border-color:#c9bafa}
+.art-spark{color:#ff63a8}
+.skills-section{background:linear-gradient(135deg,#f7f4ff,#f0fbff 52%,#fff5fa)}
+.skill-card{border:1px solid #ebe5fb;border-radius:20px;box-shadow:0 12px 35px #3b28630b;transition:transform .25s,box-shadow .25s,border-color .25s}
+.skill-card:hover,.project-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px #47318c18;border-color:#d5c8ff}
+.skill-icon{background:linear-gradient(135deg,#eeeaff,#ffe7f2);color:#694cff;border-radius:14px}
+.card-index{color:#a59bc9}
+.assignment-panel{background:linear-gradient(120deg,#21194d 0%,#4b32a7 52%,#8b3c9f 100%);border-radius:28px;box-shadow:0 22px 55px #34206d26}
+.assignment-panel:after{border-color:#ffffff20}
+.assignment-side{border-color:#ffffff40}
+.big-quote{color:#ff8fc4}
+.site-footer{background:linear-gradient(100deg,#f8f5ff,#f0fbff);border-top:1px solid #ece6fb}
+.project-card{border:1px solid #ebe5fb;border-radius:20px;box-shadow:0 12px 35px #3b28630b;transition:transform .25s,box-shadow .25s,border-color .25s}
+.project-visual{background:linear-gradient(135deg,#28205e,#5b4bff 55%,#df5da9);border-radius:0}
+.project-status{background:#f0eaff;color:#6046e9}
+.project-tag{background:#f4f0ff;color:#625a83;border-radius:999px}
+.page-hero{padding-top:100px;padding-bottom:95px}
+.page-hero .eyebrow{display:inline-flex;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid #eee6ff;box-shadow:0 5px 15px #6a4df50d}
+.contact-email a{color:#5b4bff;font-weight:700}
+.contact-email a:hover{color:#e44f9b}
+@media(max-width:620px){.nav-links{background:#fffaff}.nav-links .nav-contact{text-align:center}.hero{padding-top:65px}.page-hero{padding-top:72px;padding-bottom:65px}.art-card{box-shadow:0 22px 48px #6b49c54a}}
