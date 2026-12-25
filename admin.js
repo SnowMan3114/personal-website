@@ -67,7 +67,7 @@ onAuthStateChanged(auth, async (user) => {
     }
     showDashboard(user);
     status(dashboardStatus, "Administrator access verified. You can now manage your portfolio.", "success");
-    await Promise.all([loadProjects(), loadProfile(), loadMessages()]);
+    await Promise.all([loadProjects(), loadProfile(), loadMessages(), loadAssignments()]);
   } catch (error) {
     await signOut(auth);
     showLogin("Could not verify administrator access: " + error.message, "error");
@@ -216,5 +216,57 @@ async function loadMessages() {
     });
   } catch (error) {
     host.textContent = "Could not load messages: " + error.message;
+  }
+}
+
+
+async function loadAssignments() {
+  const host = $("assignment-list");
+  try {
+    const snap = await getDocs(query(collection(db, "portfolioAssignments"), orderBy("createdAt", "desc")));
+    if (snap.empty) {
+      host.innerHTML = '<p class="admin-muted">No assignment submissions yet.</p>';
+      return;
+    }
+    host.innerHTML = snap.docs.map(() => '<article class="message-card assignment-admin-card"><strong></strong><small></small><p class="assignment-meta"></p><p class="assignment-question"></p><p class="assignment-link"></p><div class="admin-form"><div class="admin-field"><label>Progress</label><select class="assignment-status"><option>Pending</option><option>In Progress</option><option>Answered</option></select></div><div class="admin-field full"><label>Response / notes (private admin notes are not sent automatically)</label><textarea class="assignment-response" maxlength="3000" placeholder="Write your guidance or response here…"></textarea></div></div><div class="admin-actions"><button class="admin-btn save-assignment" type="button">Save update</button><button class="admin-btn danger delete-assignment" type="button">Delete</button></div></article>').join("");
+    [...host.querySelectorAll(".assignment-admin-card")].forEach((node, index) => {
+      const item = snap.docs[index], a = item.data();
+      node.querySelector("strong").textContent = (a.name || "Learner") + " · " + (a.email || "");
+      node.querySelector("small").textContent = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : "Date unavailable";
+      node.querySelector(".assignment-meta").textContent = [a.level, a.subject, a.topic].filter(Boolean).join(" · ");
+      node.querySelector(".assignment-question").textContent = a.question || "";
+      const link = node.querySelector(".assignment-link");
+      if (a.driveLink) {
+        const safe = /^https:\/\/drive\.google\.com\//i.test(a.driveLink);
+        if (safe) {
+          const anchor = document.createElement("a");
+          anchor.href = a.driveLink; anchor.target = "_blank"; anchor.rel = "noopener noreferrer";
+          anchor.textContent = "Open Google Drive attachment ↗";
+          link.appendChild(anchor);
+        } else link.textContent = "A link was supplied but is not a Google Drive URL.";
+      }
+      node.querySelector(".assignment-status").value = ["Pending","In Progress","Answered"].includes(a.status) ? a.status : "Pending";
+      node.querySelector(".assignment-response").value = a.response || "";
+      node.querySelector(".save-assignment").addEventListener("click", async () => {
+        const button = node.querySelector(".save-assignment");
+        button.disabled = true;
+        try {
+          await setDoc(doc(db, "portfolioAssignments", item.id), {
+            status: node.querySelector(".assignment-status").value,
+            response: node.querySelector(".assignment-response").value.trim(),
+            reviewedAt: serverTimestamp()
+          }, { merge: true });
+          status(dashboardStatus, "Assignment progress saved. Remember to email the learner separately; the dashboard does not send emails.", "success");
+        } catch (error) { status(dashboardStatus, "Could not update assignment: " + error.message, "error"); }
+        finally { button.disabled = false; }
+      });
+      node.querySelector(".delete-assignment").addEventListener("click", async () => {
+        if (!confirm("Permanently delete this assignment submission?")) return;
+        try { await deleteDoc(doc(db, "portfolioAssignments", item.id)); await loadAssignments(); }
+        catch (error) { status(dashboardStatus, "Could not delete assignment: " + error.message, "error"); }
+      });
+    });
+  } catch (error) {
+    host.textContent = "Could not load assignments: " + error.message;
   }
 }
