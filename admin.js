@@ -1,0 +1,220 @@
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const loginView = $("login-view");
+const dashboardView = $("dashboard-view");
+const loginStatus = $("login-status");
+const dashboardStatus = $("dashboard-status");
+$("year").textContent = new Date().getFullYear();
+
+function status(el, message, type = "") {
+  el.textContent = message;
+  el.className = "admin-status" + (type ? " " + type : "");
+}
+
+function showLogin(message = "Use your administrator email and password.", type = "") {
+  loginView.classList.remove("admin-hidden");
+  dashboardView.classList.add("admin-hidden");
+  status(loginStatus, message, type);
+}
+
+function showDashboard(user) {
+  loginView.classList.add("admin-hidden");
+  dashboardView.classList.remove("admin-hidden");
+  $("signed-in-as").textContent = user.email || "";
+}
+
+$("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter;
+  button.disabled = true;
+  status(loginStatus, "Signing in…");
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+  } catch (error) {
+    status(loginStatus, friendlyAuthError(error), "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function friendlyAuthError(error) {
+  if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") return "Email or password is incorrect. Please try again.";
+  if (error.code === "auth/too-many-requests") return "Too many attempts. Please wait a while and try again.";
+  return error.message || "Unable to sign in.";
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    showLogin();
+    return;
+  }
+  try {
+    await user.reload();
+    await user.getIdToken(true);
+    if (!user.emailVerified) {
+      await signOut(auth);
+      showLogin("Please verify your administrator email address before signing in.", "error");
+      return;
+    }
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    if (!userDoc.exists() || userDoc.data().role !== "admin" || user.email !== "charlestoh1@gmail.com") {
+      await signOut(auth);
+      showLogin("Access denied. This account is not the authorised portfolio administrator.", "error");
+      return;
+    }
+    showDashboard(user);
+    status(dashboardStatus, "Administrator access verified. You can now manage your portfolio.", "success");
+    await Promise.all([loadProjects(), loadProfile(), loadMessages()]);
+  } catch (error) {
+    await signOut(auth);
+    showLogin("Could not verify administrator access: " + error.message, "error");
+  }
+});
+
+$("signout-btn").addEventListener("click", () => signOut(auth));
+$("cancel-edit").addEventListener("click", resetProjectForm);
+
+function resetProjectForm() {
+  $("project-form").reset();
+  $("project-id").value = "";
+  $("save-project").textContent = "Save project";
+}
+
+function projectPayload() {
+  return {
+    title: $("project-title").value.trim(),
+    category: $("project-category").value.trim(),
+    description: $("project-description").value.trim(),
+    status: $("project-status").value.trim() || "In development",
+    technologies: $("project-tech").value.split(",").map(x => x.trim()).filter(Boolean),
+    image: $("project-image").value.trim(),
+    source: $("project-source").value.trim(),
+    demo: $("project-demo").value.trim(),
+    updatedAt: serverTimestamp()
+  };
+}
+
+$("project-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("save-project");
+  button.disabled = true;
+  try {
+    const payload = projectPayload();
+    const id = $("project-id").value;
+    if (id) await setDoc(doc(db, "portfolioProjects", id), payload, { merge: true });
+    else await addDoc(collection(db, "portfolioProjects"), { ...payload, createdAt: serverTimestamp() });
+    resetProjectForm();
+    status(dashboardStatus, "Project saved successfully.", "success");
+    await loadProjects();
+  } catch (error) {
+    status(dashboardStatus, "Could not save project: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function loadProjects() {
+  const host = $("project-admin-list");
+  try {
+    const snapshot = await getDocs(collection(db, "portfolioProjects"));
+    const docs = snapshot.docs.sort((a,b) => (b.data().updatedAt?.seconds || 0) - (a.data().updatedAt?.seconds || 0));
+    if (!docs.length) {
+      host.innerHTML = '<p class="admin-muted">No projects have been added through the dashboard yet.</p>';
+      return;
+    }
+    host.innerHTML = docs.map(item => {
+      const p = item.data();
+      return '<article class="admin-item"><div><h3></h3><p></p></div><div class="admin-actions"><button class="admin-btn secondary edit-project" type="button">Edit</button><button class="admin-btn danger delete-project" type="button">Delete</button></div></article>';
+    }).join("");
+    [...host.querySelectorAll(".admin-item")].forEach((node, index) => {
+      const item = docs[index], p = item.data();
+      node.querySelector("h3").textContent = p.title || "Untitled project";
+      node.querySelector("p").textContent = p.category || p.description || "";
+      node.querySelector(".edit-project").addEventListener("click", () => {
+        $("project-id").value = item.id;
+        $("project-title").value = p.title || "";
+        $("project-category").value = p.category || "";
+        $("project-description").value = p.description || "";
+        $("project-status").value = p.status || "";
+        $("project-tech").value = (p.technologies || []).join(", ");
+        $("project-image").value = p.image || "";
+        $("project-source").value = p.source || "";
+        $("project-demo").value = p.demo || "";
+        $("save-project").textContent = "Update project";
+        $("project-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      node.querySelector(".delete-project").addEventListener("click", async () => {
+        if (!confirm("Delete this project from your portfolio?")) return;
+        try {
+          await deleteDoc(doc(db, "portfolioProjects", item.id));
+          status(dashboardStatus, "Project deleted.", "success");
+          await loadProjects();
+        } catch (error) { status(dashboardStatus, "Could not delete project: " + error.message, "error"); }
+      });
+    });
+  } catch (error) {
+    host.textContent = "Could not load projects: " + error.message;
+  }
+}
+
+$("profile-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await setDoc(doc(db, "portfolioProfile", "main"), {
+      name: $("profile-name").value.trim(),
+      title: $("profile-title").value.trim(),
+      bio: $("profile-bio").value.trim(),
+      email: $("profile-email").value.trim(),
+      phone: $("profile-phone").value.trim(),
+      photo: $("profile-photo").value.trim(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    status(dashboardStatus, "Profile saved successfully.", "success");
+  } catch (error) {
+    status(dashboardStatus, "Could not save profile: " + error.message, "error");
+  }
+});
+
+async function loadProfile() {
+  try {
+    const snap = await getDoc(doc(db, "portfolioProfile", "main"));
+    if (!snap.exists()) return;
+    const p = snap.data();
+    $("profile-name").value = p.name || "Sir Snow";
+    $("profile-title").value = p.title || "Computer Scientist & Educator";
+    $("profile-bio").value = p.bio || "";
+    $("profile-email").value = p.email || "snowgee1@gmail.com";
+    $("profile-phone").value = p.phone || "+233249783114";
+    $("profile-photo").value = p.photo || "";
+  } catch (error) {
+    status(dashboardStatus, "Profile could not be loaded: " + error.message, "error");
+  }
+}
+
+async function loadMessages() {
+  const host = $("message-list");
+  try {
+    const snap = await getDocs(query(collection(db, "portfolioMessages"), orderBy("createdAt", "desc")));
+    if (snap.empty) {
+      host.innerHTML = '<p class="admin-muted">No contact messages yet.</p>';
+      return;
+    }
+    host.innerHTML = snap.docs.map(() => '<article class="message-card"><strong></strong><small></small><p></p><button class="admin-btn danger" type="button">Delete message</button></article>').join("");
+    [...host.querySelectorAll(".message-card")].forEach((node, index) => {
+      const item = snap.docs[index], m = item.data();
+      node.querySelector("strong").textContent = (m.name || "Visitor") + " · " + (m.email || "");
+      node.querySelector("small").textContent = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString() : "Date unavailable";
+      node.querySelector("p").textContent = m.message || "";
+      node.querySelector("button").addEventListener("click", async () => {
+        if (!confirm("Delete this contact message?")) return;
+        try { await deleteDoc(doc(db, "portfolioMessages", item.id)); await loadMessages(); }
+        catch (error) { status(dashboardStatus, "Could not delete message: " + error.message, "error"); }
+      });
+    });
+  } catch (error) {
+    host.textContent = "Could not load messages: " + error.message;
+  }
+}
