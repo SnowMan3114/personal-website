@@ -228,7 +228,7 @@ async function loadAssignments() {
       host.innerHTML = '<p class="admin-muted">No assignment submissions yet.</p>';
       return;
     }
-    host.innerHTML = snap.docs.map(() => '<article class="message-card assignment-admin-card"><strong></strong><small></small><p class="assignment-meta"></p><p class="assignment-question"></p><p class="assignment-link"></p><div class="admin-form"><div class="admin-field"><label>Progress</label><select class="assignment-status"><option>Pending</option><option>In Progress</option><option>Answered</option></select></div><div class="admin-field full"><label>Response / notes (private admin notes are not sent automatically)</label><textarea class="assignment-response" maxlength="3000" placeholder="Write your guidance or response here…"></textarea></div></div><div class="admin-actions"><button class="admin-btn save-assignment" type="button">Save update</button><button class="admin-btn danger delete-assignment" type="button">Delete</button></div></article>').join("");
+    host.innerHTML = snap.docs.map(() => '<article class="message-card assignment-admin-card"><strong></strong><small></small><p class="assignment-meta"></p><p class="assignment-question"></p><p class="assignment-link"></p><div class="admin-form"><div class="admin-field"><label>Progress</label><select class="assignment-status"><option>Pending</option><option>In Progress</option><option>Answered</option></select></div><div class="admin-field full"><label>Answer to send to learner</label><textarea class="assignment-response" maxlength="3000" placeholder="Write your answer or guidance here…"></textarea></div></div><p class="assignment-delivery admin-muted" aria-live="polite"></p><div class="admin-actions"><button class="admin-btn save-assignment" type="button">Save answer & email learner</button><button class="admin-btn secondary save-progress" type="button">Save progress only</button><button class="admin-btn danger delete-assignment" type="button">Delete</button></div></article>').join("");
     [...host.querySelectorAll(".assignment-admin-card")].forEach((node, index) => {
       const item = snap.docs[index], a = item.data();
       node.querySelector("strong").textContent = (a.name || "Learner") + " · " + (a.email || "");
@@ -247,8 +247,19 @@ async function loadAssignments() {
       }
       node.querySelector(".assignment-status").value = ["Pending","In Progress","Answered"].includes(a.status) ? a.status : "Pending";
       node.querySelector(".assignment-response").value = a.response || "";
-      node.querySelector(".save-assignment").addEventListener("click", async () => {
-        const button = node.querySelector(".save-assignment");
+      const delivery = node.querySelector(".assignment-delivery");
+      if (a.emailStatus === "sent") {
+        delivery.textContent = "✓ Email accepted by the email service on " + (a.emailSentAt?.toDate ? a.emailSentAt.toDate().toLocaleString() : "the recorded date") + ".";
+      } else if (a.emailStatus === "failed") {
+        delivery.textContent = "Email not sent. " + (a.emailError || "You can retry.");
+      } else if (a.response) {
+        delivery.textContent = "Answer saved. Not yet emailed to the learner.";
+      } else {
+        delivery.textContent = "No answer has been saved yet.";
+      }
+
+      node.querySelector(".save-progress").addEventListener("click", async () => {
+        const button = node.querySelector(".save-progress");
         button.disabled = true;
         try {
           await setDoc(doc(db, "portfolioAssignments", item.id), {
@@ -256,9 +267,81 @@ async function loadAssignments() {
             response: node.querySelector(".assignment-response").value.trim(),
             reviewedAt: serverTimestamp()
           }, { merge: true });
-          status(dashboardStatus, "Assignment progress saved. Remember to email the learner separately; the dashboard does not send emails.", "success");
-        } catch (error) { status(dashboardStatus, "Could not update assignment: " + error.message, "error"); }
-        finally { button.disabled = false; }
+          delivery.textContent = "Answer/progress saved. The learner has not been emailed.";
+          status(dashboardStatus, "Assignment answer saved. No email was sent.", "success");
+        } catch (error) {
+          delivery.textContent = "Save failed: " + error.message;
+          status(dashboardStatus, "Could not update assignment: " + error.message, "error");
+        } finally { button.disabled = false; }
+      });
+
+      node.querySelector(".save-assignment").addEventListener("click", async () => {
+        const button = node.querySelector(".save-assignment");
+        const response = node.querySelector(".assignment-response").value.trim();
+        if (!response) {
+          delivery.textContent = "Write an answer before sending.";
+          return;
+        }
+        if (!a.email) {
+          delivery.textContent = "No learner email address was provided.";
+          return;
+        }
+        if (!window.emailjs || !window.SIR_SNOW_EMAIL_CONFIG ||
+            Object.values(window.SIR_SNOW_EMAIL_CONFIG).some(value => !value || value.startsWith("YOUR_"))) {
+          delivery.textContent = "Email service is not configured yet. Your answer has not been emailed.";
+          status(dashboardStatus, "Email setup is still required. Your answer has not been sent.", "error");
+          return;
+        }
+
+        button.disabled = true;
+        delivery.textContent = "Saving answer…";
+        try {
+          await setDoc(doc(db, "portfolioAssignments", item.id), {
+            status: "Answered",
+            response,
+            emailStatus: "pending",
+            emailError: "",
+            reviewedAt: serverTimestamp()
+          }, { merge: true });
+
+          delivery.textContent = "Answer saved. Sending email to " + a.email + "…";
+          await window.emailjs.send(
+            window.SIR_SNOW_EMAIL_CONFIG.serviceId,
+            window.SIR_SNOW_EMAIL_CONFIG.templateId,
+            {
+              to_email: a.email,
+              learner_name: a.name || "Learner",
+              assignment_subject: a.subject || "Assignment help",
+              assignment_topic: a.topic || "Not specified",
+              assignment_question: a.question || "",
+              teacher_name: "Sir Snow",
+              teacher_email: "snowgee1@gmail.com",
+              teacher_response: response
+            },
+            { publicKey: window.SIR_SNOW_EMAIL_CONFIG.publicKey }
+          );
+
+          await setDoc(doc(db, "portfolioAssignments", item.id), {
+            emailStatus: "sent",
+            emailSentAt: serverTimestamp(),
+            emailError: ""
+          }, { merge: true });
+          delivery.textContent = "✓ Email successfully accepted by the email service for " + a.email + ". This confirms sending acceptance, not that it has reached the inbox.";
+          status(dashboardStatus, "Answer saved and email accepted by the email service for " + a.email + ".", "success");
+        } catch (error) {
+          try {
+            await setDoc(doc(db, "portfolioAssignments", item.id), {
+              emailStatus: "failed",
+              emailError: String(error?.text || error?.message || "Email sending failed").slice(0, 300)
+            }, { merge: true });
+          } catch (saveError) {
+            console.error("Could not record email failure:", saveError);
+          }
+          delivery.textContent = "Answer saved, but email was NOT sent. Check the email settings and retry. " + (error?.text || error?.message || "");
+          status(dashboardStatus, "Answer saved, but email sending failed. The learner has not been confirmed as emailed.", "error");
+        } finally {
+          button.disabled = false;
+        }
       });
       node.querySelector(".delete-assignment").addEventListener("click", async () => {
         if (!confirm("Permanently delete this assignment submission?")) return;
