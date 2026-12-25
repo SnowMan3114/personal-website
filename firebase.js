@@ -1,6 +1,8 @@
 // Firebase setup for the Sir Snow Portfolio website
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCgwj_gv7P7VcjegVRG9VmcHsLmBMZve5E",
@@ -13,8 +15,10 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
 
-// Analytics is only started in browsers where Firebase reports support.
-if (await isSupported()) {
-  getAnalytics(app);
-}
+// Analytics is optional and starts only where supported.
+isSupported().then((supported) => {
+  if (supported) getAnalytics(app);
+}).catch((error) => console.warn("Analytics unavailable:", error));
