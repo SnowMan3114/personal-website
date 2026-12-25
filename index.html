@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The personal website of Sir Snow — educator, learner and guide.">
+  <title>Sir Snow | Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Sir Snow home"><span class="brand-mark">S</span><span>Sir Snow<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#assignments">Assignment Help</a><a class="nav-contact" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Welcome to my space</p>
+          <h1>Learning today.<br><span>Shaping tomorrow.</span></h1>
+          <p class="hero-intro">Hello, I'm Sir Snow — an educator passionate about helping people understand, grow and make meaningful progress through learning.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#about">Get to know me <span aria-hidden="true">↗</span></a><a class="text-link" href="#assignments">Explore learning support <span aria-hidden="true">→</span></a></div>
+          <div class="hero-note"><span class="note-dot"></span> Education • Technology • Growth</div>
+        </div>
+        <div class="hero-art" aria-label="Abstract blue geometric artwork">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card"><span class="art-kicker">SIR SNOW</span><strong>Think.<br>Learn.<br><em>Become.</em></strong><span class="art-caption">A journey of continuous growth</span></div>
+          <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><span class="art-number">01 / 04</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container split-grid">
+        <div><p class="eyebrow">01 — About</p><h2>Curiosity makes<br><span>progress possible.</span></h2></div>
+        <div class="section-copy"><p class="lead">I am a teacher of Computing and Social Studies who believes that learning should build confidence, understanding and practical skills.</p><p>This website is a place to share a little about my work, the areas I enjoy, and ways learners can seek guidance. I believe every question is an opportunity to learn something new.</p><a class="text-link" href="#contact">Say hello <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">02 — What I do</p><h2>Areas of <span>focus.</span></h2></div><p>Combining classroom experience with a commitment to lifelong learning.</p></div>
+        <div class="skill-grid">
+          <article class="skill-card"><span class="card-index">01</span><div class="skill-icon">⌘</div><h3>Computing</h3><p>Building digital literacy and helping learners understand technology, computing concepts and responsible digital practice.</p></article>
+          <article class="skill-card"><span class="card-index">02</span><div class="skill-icon">◎</div><h3>Social Studies</h3><p>Exploring society, citizenship, culture and the ideas that help us understand the world around us.</p></article>
+          <article class="skill-card"><span class="card-index">03</span><div class="skill-icon">↗</div><h3>Learning Support</h3><p>Breaking down challenging ideas, encouraging critical thinking and helping learners develop confidence.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section assignment-section" id="assignments">
+      <div class="container assignment-panel">
+        <div><p class="eyebrow eyebrow-light">03 — For learners</p><h2>Every challenge<br>can become a <span>lesson.</span></h2><p class="assignment-copy">Need help understanding an assignment or a difficult topic? Reach out for guidance, explanations and learning support that helps you work through the problem.</p><a class="button button-light" href="#contact">Ask for learning support <span aria-hidden="true">↗</span></a></div>
+        <div class="assignment-side"><div class="big-quote">“</div><p>Understand the idea.<br>Build the skill.<br>Make it your own.</p><span>THE SIR SNOW APPROACH</span></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div><p class="eyebrow">04 — Contact</p><h2>Let's start a<br><span>conversation.</span></h2></div>
+        <div class="contact-copy"><p class="lead">Have a question, a learning idea or an enquiry? I'd be glad to hear from you.</p><p>My public contact details will be added here. In the meantime, this section is ready to be updated with the email address or contact link you choose to share.</p><a class="button button-primary" href="mailto:">Email contact to be added <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span>Sir Snow<span class="brand-dot">.</span></span></a><p>Learning with purpose. Growing with intention.</p><span>© <span id="year"></span> Sir Snow</span></div></footer>
+</body>
+</html>
