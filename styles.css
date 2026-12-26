@@ -69,3 +69,38 @@ h1 span,h2 span{background:linear-gradient(95deg,#5b4bff 8%,#b14bda 55%,#ff5fa2 
 
 /* Name-free personal brand emblem */
 .brand-logo{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:13px;filter:drop-shadow(0 6px 10px #7655e52b)}.footer-brand .brand-logo{width:34px;height:34px;flex-basis:34px;border-radius:11px}
+
+
+/* Smooth, accessible button interactions */
+:where(.button, .nav-links .nav-contact, button, input[type="button"], input[type="submit"], input[type="reset"], .project-links a) {
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, color .22s ease, border-color .22s ease, filter .22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.button, .nav-links .nav-contact, button, input[type="button"], input[type="submit"], input[type="reset"], .project-links a):hover {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+:where(.button, .nav-links .nav-contact, button, input[type="button"], input[type="submit"], input[type="reset"], .project-links a):active {
+  transform: translateY(1px) scale(.97);
+  filter: brightness(.96);
+}
+:where(.button, .nav-links .nav-contact, button, input[type="button"], input[type="submit"], input[type="reset"], .project-links a):focus-visible {
+  outline: 3px solid #ff8fc4;
+  outline-offset: 4px;
+}
+:where(.button-primary, .nav-links .nav-contact, button[type="submit"], input[type="submit"]) {
+  box-shadow: 0 9px 22px #7655e533;
+}
+:where(.button-primary, .nav-links .nav-contact, button[type="submit"], input[type="submit"]):hover {
+  box-shadow: 0 15px 30px #7655e54a;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.button, .nav-links .nav-contact, button, input[type="button"], input[type="submit"], input[type="reset"], .project-links a) {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
