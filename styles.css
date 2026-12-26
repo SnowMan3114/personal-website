@@ -66,3 +66,6 @@ h1 span,h2 span{background:linear-gradient(95deg,#5b4bff 8%,#b14bda 55%,#ff5fa2 
 .contact-email a{color:#5b4bff;font-weight:700}
 .contact-email a:hover{color:#e44f9b}
 @media(max-width:620px){.nav-links{background:#fffaff}.nav-links .nav-contact{text-align:center}.hero{padding-top:65px}.page-hero{padding-top:72px;padding-bottom:65px}.art-card{box-shadow:0 22px 48px #6b49c54a}}
+
+/* Name-free personal brand emblem */
+.brand-logo{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:13px;filter:drop-shadow(0 6px 10px #7655e52b)}.footer-brand .brand-logo{width:34px;height:34px;flex-basis:34px;border-radius:11px}
