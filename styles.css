@@ -431,7 +431,7 @@ body[class$="-page"] .page-hero {
   background-color: #172b46;
   background-image:
     linear-gradient(90deg, rgba(15, 31, 53, .94) 0%, rgba(19, 43, 70, .84) 48%, rgba(18, 39, 64, .52) 100%),
-    url("assets/sir-snow-logo-square.jpg");
+    url("assets/sir-snow-home-portrait.jpg");
   background-size: cover, cover;
   background-position: center, 72% 35%;
   background-repeat: no-repeat;
@@ -476,4 +476,29 @@ body[class$="-page"] .page-hero {
       url("assets/sir-snow-logo-square.jpg");
     background-position: center, 70% center;
   }
+}
+
+
+/* More prominent welcome message on the Home hero */
+.home-page .hero .eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 28px;
+  padding: 13px 20px;
+  border: 1px solid rgba(232, 201, 142, .65);
+  border-radius: 999px;
+  background: rgba(12, 27, 47, .58);
+  color: #f3d59c;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(15px, 1.6vw, 19px);
+  font-weight: 800;
+  letter-spacing: .45px;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  backdrop-filter: blur(7px);
+}
+.home-page .hero .eyebrow-line { width: 30px; height: 3px; background: #e8c98e; flex: 0 0 auto; }
+@media (max-width: 620px) {
+  .home-page .hero .eyebrow { padding: 11px 15px; font-size: 15px; letter-spacing: .2px; }
 }
