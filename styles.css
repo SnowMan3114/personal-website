@@ -164,3 +164,91 @@ h1 span,h2 span{background:linear-gradient(95deg,#5b4bff 8%,#b14bda 55%,#ff5fa2 
   .nav-links a { animation: none !important; transition: none !important; }
   .nav-links a::after { transition: none !important; }
 }
+
+
+/* Dedicated professional page templates */
+body[class$="-page"] main { overflow: clip; }
+body[class$="-page"] main > section { position: relative; }
+body[class$="-page"] .page-hero {
+  min-height: 340px; display:flex; align-items:center;
+  border-bottom:1px solid #eee8fb;
+}
+body[class$="-page"] .page-hero .container { position:relative; z-index:1; }
+body[class$="-page"] .page-hero h1 { max-width:850px; font-size:clamp(43px,6vw,68px); }
+body[class$="-page"] .page-hero .hero-intro { font-size:16px; max-width:690px; }
+body[class$="-page"] .section-heading { margin-bottom:38px; }
+body[class$="-page"] .skill-card,
+body[class$="-page"] .project-card { height:100%; }
+body[class$="-page"] .skill-card { padding:32px 29px; }
+body[class$="-page"] .skill-card h3 { line-height:1.3; }
+body[class$="-page"] .split-grid { align-items:center; }
+body[class$="-page"] .split-grid > div:first-child { padding:30px 0; }
+body[class$="-page"] .section-copy,
+body[class$="-page"] .contact-copy { line-height:1.95; }
+body[class$="-page"] .section:not(.page-hero) { scroll-margin-top:95px; }
+
+/* Home: bold personal-brand landing page */
+.home-page .hero { min-height:610px; display:flex; align-items:center; }
+.home-page .hero-copy { position:relative; z-index:1; }
+.home-page .hero-art { isolation:isolate; }
+.home-page .art-card { outline:8px solid #ffffffa8; }
+.home-page .about-section { background:linear-gradient(110deg,#fff 0%,#fbf9ff 100%); }
+.home-page .skill-card { min-height:285px; }
+.home-page .contact-section { background:radial-gradient(circle at 8% 80%,#e7faff 0,transparent 28%),#fff; }
+
+/* About: editorial biography layout */
+.about-page .page-hero { background:radial-gradient(circle at 85% 35%,#e8e1ff 0,transparent 30%),linear-gradient(120deg,#fbfaff,#f5f1ff 58%,#fff7fb); }
+.about-page main > section:nth-of-type(2) { background:#fff; }
+.about-page main > section:nth-of-type(2) .split-grid > div:first-child {
+  border-left:4px solid #8a63f6; padding-left:30px;
+}
+.about-page .skill-card { min-height:240px; background:linear-gradient(150deg,#fff,#faf7ff); }
+.about-page .assignment-panel { background:linear-gradient(120deg,#21194d,#5036a7 58%,#a348a8); }
+
+/* Skills: clear capability cards and learning focus */
+.skills-page .page-hero { background:radial-gradient(circle at 82% 25%,#dff8ff 0,transparent 30%),linear-gradient(120deg,#f8fbff,#f2f1ff 65%,#fff); }
+.skills-page .skills-section { background:linear-gradient(135deg,#f4f1ff,#effbff); }
+.skills-page .skill-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.skills-page .skill-card { min-height:245px; padding:34px; }
+.skills-page .skill-icon { width:50px;height:50px;font-size:25px; }
+.skills-page main > section:last-of-type { background:#fff; }
+@media(max-width:620px){.skills-page .skill-grid{grid-template-columns:1fr}}
+
+/* Projects: polished portfolio gallery */
+.projects-page .page-hero { background:radial-gradient(circle at 85% 30%,#ffe3f1 0,transparent 29%),linear-gradient(120deg,#f9f7ff,#f0f3ff 60%,#fff); }
+.projects-page .project-grid { gap:26px; }
+.projects-page .project-card { display:flex; flex-direction:column; overflow:hidden; }
+.projects-page .project-visual { min-height:225px; padding:32px; position:relative; }
+.projects-page .project-content { padding:29px; display:flex; flex:1; flex-direction:column; }
+.projects-page .project-links { margin-top:auto; padding-top:8px; }
+.projects-page .project-visual::after { content:""; width:115px;height:115px;border:1px solid #ffffff45;border-radius:28px;position:absolute;right:25px;top:35px;transform:rotate(18deg); }
+.projects-page .project-card:hover .project-visual::after { transform:rotate(32deg) scale(1.06); transition:transform .35s ease; }
+
+/* Assignment help: focused, reassuring form experience */
+.assignments-page .page-hero { background:radial-gradient(circle at 85% 28%,#ffe4f1 0,transparent 28%),linear-gradient(120deg,#fbfaff,#f1f0ff 65%,#f1fcff); }
+.assignments-page .assignment-form-card { border:1px solid #e6defb; box-shadow:0 25px 65px #4a319316; }
+.assignments-page .assignment-field input:focus,
+.assignments-page .assignment-field select:focus,
+.assignments-page .assignment-field textarea:focus { outline:3px solid #cfc5ff; border-color:#7259ef; }
+.assignments-page .assignment-form-card button { min-height:50px; }
+.assignments-page .assignment-form-wrap .section-heading { align-items:end; }
+.assignments-page .assignment-form-wrap .section-heading > p { max-width:330px; }
+
+/* Contact: clear call-to-action and contact details */
+.contact-page .page-hero { background:radial-gradient(circle at 85% 28%,#dffaff 0,transparent 30%),linear-gradient(120deg,#f9f7ff,#f1f1ff 60%,#fff7fb); }
+.contact-page .contact-grid { align-items:stretch; gap:70px; }
+.contact-page .contact-grid > div:first-child { padding:38px; border-radius:24px; background:linear-gradient(145deg,#eeeaff,#fff0f7); display:flex; flex-direction:column; justify-content:center; }
+.contact-page .contact-copy { padding:38px; border:1px solid #ebe5fb; border-radius:24px; background:#fff; box-shadow:0 18px 48px #3b286310; }
+.contact-page .contact-email { margin:13px 0; }
+.contact-page .skills-section { background:linear-gradient(135deg,#f6f3ff,#effaff); }
+.contact-page .skill-card { min-height:250px; }
+@media(max-width:800px){.contact-page .contact-grid{gap:25px}.contact-page .contact-grid>div:first-child,.contact-page .contact-copy{padding:27px}}
+@media(max-width:620px){
+ body[class$="-page"] .page-hero{min-height:300px}
+ body[class$="-page"] .page-hero h1{font-size:clamp(39px,11vw,54px)}
+ .home-page .hero{min-height:auto}
+ .projects-page .project-visual{min-height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+ .projects-page .project-visual::after{transition:none!important}
+}
