@@ -309,3 +309,65 @@ body[class$="-page"] .section:not(.page-hero) { scroll-margin-top:95px; }
     font-weight: 800;
   }
 }
+
+
+/* Classic, elegant page background palette */
+:root {
+  --classic-ivory: #f7f4ec;
+  --classic-cream: #eee8dc;
+  --classic-sand: #e6ddcf;
+  --classic-sage: #e8eee8;
+  --classic-navy: #202d40;
+  --classic-burgundy: #713f4b;
+}
+body {
+  background: var(--classic-ivory);
+}
+.site-header {
+  background: rgba(250,248,242,.96);
+  border-bottom-color: #e3dccf;
+}
+.home-page .hero,
+body:not(.home-page) .page-hero {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(185,164,132,.18), transparent 32%),
+    linear-gradient(120deg, #f8f5ed 0%, #eee9df 58%, #e7ece8 100%);
+}
+.home-page .about-section,
+.about-page main > section:nth-of-type(2),
+.skills-page main > section:last-of-type {
+  background: #fbf9f4;
+}
+.home-page .skills-section,
+.skills-page .skills-section {
+  background: linear-gradient(135deg, #e9eee8 0%, #f2eee5 100%);
+}
+.projects-page main > section:not(.page-hero) {
+  background: #f4f0e7;
+}
+.projects-page .project-card,
+.skill-card,
+.contact-page .contact-copy,
+.assignments-page .assignment-form-card {
+  background: #fffdf8;
+  border-color: #e4dccd;
+}
+.assignments-page main > section:not(.page-hero) {
+  background: linear-gradient(135deg, #f1ede4, #e9eee9);
+}
+.contact-page .contact-grid > div:first-child {
+  background: linear-gradient(145deg, #e9e5d9, #e6ece7);
+}
+.contact-page .skills-section {
+  background: linear-gradient(135deg, #e8eee8, #f3eee5);
+}
+.site-footer {
+  background: #eae5da;
+  border-top-color: #ddd4c5;
+}
+body[class$="-page"] .page-hero {
+  border-bottom-color: #ded6c8;
+}
+@media (max-width: 620px) {
+  .nav-links { background: #faf8f2; }
+}
