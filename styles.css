@@ -252,3 +252,46 @@ body[class$="-page"] .section:not(.page-hero) { scroll-margin-top:95px; }
 @media(prefers-reduced-motion:reduce){
  .projects-page .project-visual::after{transition:none!important}
 }
+
+
+/* Animated button-style main navigation */
+.site-header .nav-links { align-items:center; gap:9px; }
+.site-header .nav-links > a {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  min-height:42px; padding:10px 16px; border:1px solid transparent;
+  border-radius:13px; color:var(--ink); font-weight:700; font-size:13px;
+  text-decoration:none; background:transparent;
+  transition:transform .22s ease, color .22s ease, background .22s ease,
+    border-color .22s ease, box-shadow .22s ease;
+}
+.site-header .nav-links > a::after { content:none !important; }
+.site-header .nav-links > a:hover,
+.site-header .nav-links > a:focus-visible {
+  color:#fff; background:linear-gradient(120deg,#7655e9,#b34cba);
+  border-color:transparent; transform:translateY(-3px);
+  box-shadow:0 8px 20px #7655e94a; outline:none;
+}
+.site-header .nav-links > a:active { transform:translateY(0) scale(.96); }
+.site-header .nav-links > a.active,
+.site-header .nav-links > a[aria-current="page"] {
+  color:#fff; background:linear-gradient(120deg,#6045d6,#9456dc);
+  border-color:transparent; box-shadow:0 5px 15px #7655e936;
+}
+.site-header .nav-links > a.nav-contact {
+  color:#fff; background:linear-gradient(120deg,#168eb5,#4169dc);
+  border-color:transparent; box-shadow:0 5px 15px #168eb533;
+}
+.site-header .nav-links > a.nav-contact:hover,
+.site-header .nav-links > a.nav-contact:focus-visible {
+  background:linear-gradient(120deg,#087b9f,#624cda);
+  box-shadow:0 9px 22px #168eb54a;
+}
+@media(max-width:900px) {
+  .site-header .nav-links { gap:8px; }
+  .site-header .nav-links > a { width:100%; justify-content:flex-start; min-height:46px; padding:12px 16px; border-radius:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-header .nav-links > a { transition:none !important; }
+  .site-header .nav-links > a:hover,
+  .site-header .nav-links > a:focus-visible { transform:none; }
+}
