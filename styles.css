@@ -421,3 +421,59 @@ body[class$="-page"] .page-hero {
     color: #fffaf0;
   }
 }
+
+
+/* Home page: photographic hero background with a readable navy overlay */
+.home-page .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #172b46;
+  background-image:
+    linear-gradient(90deg, rgba(15, 31, 53, .94) 0%, rgba(19, 43, 70, .84) 48%, rgba(18, 39, 64, .52) 100%),
+    url("assets/sir-snow-logo-square.jpg");
+  background-size: cover, cover;
+  background-position: center, 72% 35%;
+  background-repeat: no-repeat;
+}
+.home-page .hero .hero-copy,
+.home-page .hero .hero-art {
+  position: relative;
+  z-index: 1;
+}
+.home-page .hero .eyebrow,
+.home-page .hero h1,
+.home-page .hero .hero-intro,
+.home-page .hero .hero-note {
+  color: #fffaf0;
+}
+.home-page .hero h1 span {
+  color: #e8c98e;
+}
+.home-page .hero .text-link {
+  color: #f4dba9;
+}
+.home-page .hero .hero-art .art-card {
+  background: rgba(17, 36, 59, .84);
+  border: 1px solid rgba(232, 201, 142, .55);
+  color: #fffaf0;
+  box-shadow: 0 24px 70px rgba(0,0,0,.3);
+  backdrop-filter: blur(8px);
+}
+.home-page .hero .art-card strong em,
+.home-page .hero .art-kicker,
+.home-page .hero .art-caption,
+.home-page .hero .art-number {
+  color: #e8c98e;
+}
+.home-page .hero .art-orbit {
+  border-color: rgba(232, 201, 142, .28);
+}
+@media (max-width: 700px) {
+  .home-page .hero {
+    background-image:
+      linear-gradient(180deg, rgba(15, 31, 53, .86), rgba(15, 31, 53, .94)),
+      url("assets/sir-snow-logo-square.jpg");
+    background-position: center, 70% center;
+  }
+}
