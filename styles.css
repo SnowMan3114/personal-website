@@ -604,10 +604,10 @@ body:not(.home-page) .page-hero .hero-intro {
   background-image: linear-gradient(90deg, rgba(15,31,53,.91) 0%, rgba(19,43,70,.78) 55%, rgba(18,39,64,.48) 100%), url("assets/skills-tablet.jpg") !important;
 }
 .projects-page .page-hero {
-  background-image: linear-gradient(90deg, rgba(15,31,53,.91) 0%, rgba(19,43,70,.78) 55%, rgba(18,39,64,.48) 100%), url("assets/projects-innovation.avif") !important;
+  background-image: linear-gradient(90deg, rgba(15,31,53,.91) 0%, rgba(19,43,70,.78) 55%, rgba(18,39,64,.48) 100%), url("assets/projects-innovation.jpg") !important;
 }
 .assignments-page .page-hero {
-  background-image: linear-gradient(90deg, rgba(15,31,53,.91) 0%, rgba(19,43,70,.78) 55%, rgba(18,39,64,.48) 100%), url("assets/assignment-help.webp") !important;
+  background-image: linear-gradient(90deg, rgba(15,31,53,.91) 0%, rgba(19,43,70,.78) 55%, rgba(18,39,64,.48) 100%), url("assets/assignment-help.jpg") !important;
 }
 .contact-page .page-hero {
   background-image: linear-gradient(90deg, rgba(15,31,53,.91) 0%, rgba(19,43,70,.78) 55%, rgba(18,39,64,.48) 100%), url("assets/contact-office.jpg") !important;
@@ -951,10 +951,10 @@ body:not(.home-page) .page-hero {
   background-image: linear-gradient(90deg,rgba(12,25,43,.86),rgba(12,25,43,.48)),url("./assets/skills-tablet.jpg") !important;
 }
 .projects-page .page-hero {
-  background-image: linear-gradient(90deg,rgba(12,25,43,.86),rgba(12,25,43,.48)),url("./assets/projects-innovation.avif") !important;
+  background-image: linear-gradient(90deg,rgba(12,25,43,.86),rgba(12,25,43,.48)),url("./assets/projects-innovation.jpg") !important;
 }
 .assignments-page .page-hero {
-  background-image: linear-gradient(90deg,rgba(12,25,43,.86),rgba(12,25,43,.48)),url("./assets/assignment-help.webp") !important;
+  background-image: linear-gradient(90deg,rgba(12,25,43,.86),rgba(12,25,43,.48)),url("./assets/assignment-help.jpg") !important;
 }
 .contact-page .page-hero {
   background-image: linear-gradient(90deg,rgba(12,25,43,.86),rgba(12,25,43,.48)),url("./assets/contact-office.jpg") !important;
