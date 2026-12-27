@@ -1239,3 +1239,34 @@ body.about-page main > section:not(.page-hero) {
 @media (max-width: 700px) {
   body.about-page { background-attachment: scroll !important; background-position: center center !important; }
 }
+
+
+/* ABOUT PAGE — restore a vivid, clearly visible background photograph */
+body.about-page {
+  background-color: #142941 !important;
+  background-image: url("./assets/about-digital-network.jpg") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+body.about-page .page-hero {
+  background: linear-gradient(90deg, rgba(12,25,43,.18), rgba(12,25,43,.06)) !important;
+}
+body.about-page main > section:not(.page-hero) {
+  background-color: rgba(248,246,239,.42) !important;
+  background-image: none !important;
+  backdrop-filter: blur(1px);
+}
+body.about-page main > .skills-section {
+  background-color: rgba(230,237,231,.46) !important;
+}
+body.about-page main > .assignment-section {
+  background-color: rgba(20,37,58,.48) !important;
+}
+@media (max-width: 700px) {
+  body.about-page {
+    background-attachment: scroll !important;
+    background-position: center top !important;
+  }
+}
