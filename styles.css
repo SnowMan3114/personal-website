@@ -991,3 +991,63 @@ body.about-page .page-hero {
     background-position: center center, 58% center !important;
   }
 }
+
+
+ 
+/* FINAL PAGE BACKGROUND IMAGE FIX — 27 DEC 2026 */
+.home-page .hero {
+  min-height: min(82vh, 820px) !important;
+  background-color: #142941 !important;
+  background-image: linear-gradient(90deg, rgba(12,25,43,.78), rgba(12,25,43,.35)), url("./assets/home-coding.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+.home-page .hero .hero-copy,
+.home-page .hero .hero-art { position: relative; z-index: 1; }
+body.about-page .page-hero,
+body.skills-page .page-hero,
+body.projects-page .page-hero,
+body.assignments-page .page-hero,
+body.contact-page .page-hero {
+  min-height: min(76vh, 740px) !important;
+  display: flex !important;
+  align-items: center !important;
+  background-color: #142941 !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+body.about-page .page-hero {
+  background-image: linear-gradient(90deg, rgba(12,25,43,.82), rgba(12,25,43,.38)), url("./assets/about-digital-network.jpg") !important;
+}
+body.skills-page .page-hero {
+  background-image: linear-gradient(90deg, rgba(12,25,43,.82), rgba(12,25,43,.38)), url("./assets/skills-tablet.jpg") !important;
+}
+body.projects-page .page-hero {
+  background-image: linear-gradient(90deg, rgba(12,25,43,.82), rgba(12,25,43,.38)), url("./assets/projects-innovation.avif") !important;
+}
+body.assignments-page .page-hero {
+  background-image: linear-gradient(90deg, rgba(12,25,43,.82), rgba(12,25,43,.38)), url("./assets/assignment-help.jpg") !important;
+}
+body.contact-page .page-hero {
+  background-image: linear-gradient(90deg, rgba(12,25,43,.82), rgba(12,25,43,.38)), url("./assets/contact-office.jpg") !important;
+}
+body[class$="-page"] .page-hero .container { position: relative; z-index: 1; }
+body[class$="-page"] .page-hero h1,
+body[class$="-page"] .page-hero .eyebrow,
+body[class$="-page"] .page-hero .hero-intro { color: #fff !important; }
+@media (max-width: 700px) {
+  .home-page .hero { min-height: 72vh !important; background-position: 58% center !important; }
+  body.about-page .page-hero,
+  body.skills-page .page-hero,
+  body.projects-page .page-hero,
+  body.assignments-page .page-hero,
+  body.contact-page .page-hero {
+    min-height: 68vh !important;
+    background-position: center center !important;
+    padding-top: 86px !important;
+    padding-bottom: 70px !important;
+  }
+}
