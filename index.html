@@ -30,6 +30,22 @@
   </header>
   <main>
     <section class="hero section">
+      <div class="home-slideshow" aria-label="Featured images" aria-roledescription="carousel">
+        <div class="home-slide is-active" style="--slide-photo:url('./assets/home-coding.jpg')" aria-hidden="false"></div>
+        <div class="home-slide" style="--slide-photo:url('./assets/about-digital-network.jpg')" aria-hidden="true"></div>
+        <div class="home-slide" style="--slide-photo:url('./assets/skills-tablet.jpg')" aria-hidden="true"></div>
+        <div class="home-slide" style="--slide-photo:url('./assets/contact-office.jpg')" aria-hidden="true"></div>
+      </div>
+      <div class="home-slide-controls" aria-label="Slideshow controls">
+        <button class="slide-arrow slide-prev" type="button" aria-label="Previous slide">‹</button>
+        <div class="slide-dots" aria-label="Choose a slide">
+          <button class="slide-dot is-active" type="button" aria-label="Show slide 1" aria-pressed="true"></button>
+          <button class="slide-dot" type="button" aria-label="Show slide 2" aria-pressed="false"></button>
+          <button class="slide-dot" type="button" aria-label="Show slide 3" aria-pressed="false"></button>
+          <button class="slide-dot" type="button" aria-label="Show slide 4" aria-pressed="false"></button>
+        </div>
+        <button class="slide-arrow slide-next" type="button" aria-label="Next slide">›</button>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Welcome — it's good to have you here</p>
