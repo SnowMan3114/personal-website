@@ -621,3 +621,60 @@ body:not(.home-page) .page-hero .hero-intro {
     background-position:center, 65% center !important;
   }
 }
+
+
+/* Distinct jewel-tone colours for every Sir Snow navigation button */
+.site-header .nav-links > a:not(.nav-contact) {
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.site-header .nav-links > a[href="index.html"] {
+  color: #fff !important;
+  background: linear-gradient(135deg,#2878d0,#174b91);
+}
+.site-header .nav-links > a[href="about.html"] {
+  color: #fff !important;
+  background: linear-gradient(135deg,#8b55c7,#63349a);
+}
+.site-header .nav-links > a[href="skills.html"] {
+  color: #173b35 !important;
+  background: linear-gradient(135deg,#8de0bd,#55b994);
+}
+.site-header .nav-links > a[href="projects.html"] {
+  color: #49300d !important;
+  background: linear-gradient(135deg,#ffd17c,#e9a83d);
+}
+.site-header .nav-links > a[href="assignments.html"] {
+  color: #fff !important;
+  background: linear-gradient(135deg,#dc6687,#ad365c);
+}
+.site-header .nav-links > a[href="contact.html"] {
+  color: #26394b !important;
+  background: linear-gradient(135deg,#f4e4b8,#d7b879);
+  border: 1px solid #c7a767;
+}
+.site-header .nav-links > a:not(.nav-contact):hover,
+.site-header .nav-links > a:not(.nav-contact):focus-visible {
+  color: #fff !important;
+  filter: brightness(1.12) saturate(1.08);
+  box-shadow: 0 8px 18px rgba(0,0,0,.2);
+}
+.site-header .nav-links > a.active,
+.site-header .nav-links > a[aria-current="page"] {
+  outline: 2px solid #fff4d7;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(232,201,142,.22), 0 7px 18px rgba(0,0,0,.2);
+}
+.site-header .nav-links > a:not(.nav-contact)::after { display:none; }
+@media (max-width: 620px) {
+  .site-header .nav-links > a:not(.nav-contact) {
+    justify-content: center;
+    margin: 5px 0;
+    padding: 12px 16px;
+  }
+  .site-header .nav-links > a.nav-contact { margin-top: 8px; }
+}
