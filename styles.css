@@ -1216,3 +1216,26 @@ body[class$="-page"] .page-hero > .container > .eyebrow {
 body[class$="-page"] .page-hero > .container > .eyebrow .eyebrow-line {
   background: #ffd783 !important;
 }
+
+
+/* DEFINITIVE ABOUT PAGE BACKGROUND FIX */
+body.about-page {
+  background-color: #142941 !important;
+  background-image:
+    linear-gradient(135deg, rgba(12,27,45,.58), rgba(18,37,57,.48)),
+    url("./assets/about-digital-network.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+body.about-page::before { content: none !important; display: none !important; }
+body.about-page main,
+body.about-page .page-hero { background: transparent !important; }
+body.about-page main > section:not(.page-hero) {
+  background-color: rgba(248,246,239,.68) !important;
+  background-image: none !important;
+}
+@media (max-width: 700px) {
+  body.about-page { background-attachment: scroll !important; background-position: center center !important; }
+}
