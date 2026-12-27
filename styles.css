@@ -968,3 +968,26 @@ body:not(.home-page) .page-hero {
     padding-bottom: 70px;
   }
 }
+
+
+/* Final About-page image fix: restore the photo on the hero itself.
+   Earlier full-page styling made this hero transparent, hiding its assigned image. */
+body.about-page .page-hero {
+  min-height: min(78vh, 760px) !important;
+  display: flex !important;
+  align-items: center !important;
+  background-color: #142941 !important;
+  background-image:
+    linear-gradient(90deg, rgba(12,25,43,.78) 0%, rgba(12,25,43,.55) 58%, rgba(12,25,43,.32) 100%),
+    url("./assets/about-digital-network.jpg") !important;
+  background-size: cover, cover !important;
+  background-position: center center, center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+@media (max-width: 700px) {
+  body.about-page .page-hero {
+    min-height: 68vh !important;
+    background-position: center center, 58% center !important;
+  }
+}
