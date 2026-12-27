@@ -901,3 +901,33 @@ body.about-page .assignment-section {
   .site-footer .footer-inner p,
   .site-footer .footer-inner > span { font-size: 11px; }
 }
+
+
+/* Reliable About-page full-screen background on desktop and mobile.
+   Apply the image directly to body so it cannot disappear behind the page canvas. */
+body.about-page {
+  background-color: #142941 !important;
+  background-image:
+    linear-gradient(135deg, rgba(13,29,48,.56), rgba(24,39,56,.48)),
+    url("assets/about-digital-network.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+body.about-page::before { content: none !important; display: none !important; }
+body.about-page main { background: transparent !important; }
+body.about-page .page-hero { background: transparent !important; }
+body.about-page main > .section {
+  background: rgba(248,246,239,.86) !important;
+  backdrop-filter: blur(2px);
+}
+body.about-page .skills-section { background: rgba(230,237,231,.88) !important; }
+body.about-page .assignment-section { background: rgba(247,244,236,.87) !important; }
+@media (max-width: 700px) {
+  body.about-page {
+    background-attachment: scroll !important;
+    background-position: center center !important;
+    background-size: cover !important;
+  }
+}
