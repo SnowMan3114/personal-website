@@ -851,3 +851,53 @@ body.about-page .assignment-section {
     background-position: center, 48% 38%;
   }
 }
+
+
+/* Mobile footer refinement: centred, readable and never clipped */
+@media (max-width: 620px) {
+  .site-footer {
+    padding: 28px 0 30px;
+    overflow: visible;
+  }
+  .site-footer::before {
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #f5dfb2, #c39b58, #f5dfb2);
+  }
+  .site-footer .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .site-footer .footer-brand {
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+  }
+  .site-footer .footer-brand .brand-logo {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+  .site-footer .footer-inner p,
+  .site-footer .footer-inner > span {
+    order: initial;
+    width: 100%;
+    margin: 0;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-inner p { max-width: 290px; }
+}
+@media (max-width: 360px) {
+  .site-footer { padding-inline: 4px; }
+  .site-footer .footer-inner p,
+  .site-footer .footer-inner > span { font-size: 11px; }
+}
