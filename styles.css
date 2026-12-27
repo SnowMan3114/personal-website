@@ -1051,3 +1051,87 @@ body[class$="-page"] .page-hero .hero-intro { color: #fff !important; }
     padding-bottom: 70px !important;
   }
 }
+
+
+/* FULL-PAGE PHOTO BACKGROUNDS — extend each page image behind all content sections */
+body.about-page,
+body.skills-page,
+body.projects-page,
+body.assignments-page,
+body.contact-page {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+body.about-page::before,
+body.skills-page::before,
+body.projects-page::before,
+body.assignments-page::before,
+body.contact-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+body.about-page::before {
+  background-image: linear-gradient(135deg,rgba(12,27,45,.58),rgba(18,37,57,.48)),url("./assets/about-digital-network.jpg");
+}
+body.skills-page::before {
+  background-image: linear-gradient(135deg,rgba(12,27,45,.60),rgba(18,37,57,.50)),url("./assets/skills-tablet.jpg");
+}
+body.projects-page::before {
+  background-image: linear-gradient(135deg,rgba(12,27,45,.60),rgba(18,37,57,.50)),url("./assets/projects-innovation.avif");
+}
+body.assignments-page::before {
+  background-image: linear-gradient(135deg,rgba(12,27,45,.60),rgba(18,37,57,.50)),url("./assets/assignment-help.jpg");
+}
+body.contact-page::before {
+  background-image: linear-gradient(135deg,rgba(12,27,45,.60),rgba(18,37,57,.50)),url("./assets/contact-office.jpg");
+}
+body.about-page main,
+body.skills-page main,
+body.projects-page main,
+body.assignments-page main,
+body.contact-page main {
+  background: transparent !important;
+}
+body.about-page main > section:not(.page-hero),
+body.skills-page main > section:not(.page-hero),
+body.projects-page main > section:not(.page-hero),
+body.assignments-page main > section:not(.page-hero),
+body.contact-page main > section:not(.page-hero) {
+  background-color: rgba(248,246,239,.78) !important;
+  background-image: none !important;
+  backdrop-filter: blur(2px);
+}
+body.assignments-page main > .assignment-section {
+  background-color: rgba(17,35,55,.40) !important;
+}
+body.about-page .page-hero,
+body.skills-page .page-hero,
+body.projects-page .page-hero,
+body.assignments-page .page-hero,
+body.contact-page .page-hero {
+  background-color: transparent !important;
+}
+@media (max-width: 700px) {
+  body.about-page::before,
+  body.skills-page::before,
+  body.projects-page::before,
+  body.assignments-page::before,
+  body.contact-page::before {
+    background-position: center center;
+    background-attachment: scroll;
+  }
+  body.about-page main > section:not(.page-hero),
+  body.skills-page main > section:not(.page-hero),
+  body.projects-page main > section:not(.page-hero),
+  body.assignments-page main > section:not(.page-hero),
+  body.contact-page main > section:not(.page-hero) {
+    background-color: rgba(248,246,239,.84) !important;
+  }
+}
