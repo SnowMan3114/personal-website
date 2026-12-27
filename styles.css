@@ -722,3 +722,53 @@ body[class$="-page"] .site-footer .footer-inner > span strong,
 body[class$="-page"] .site-footer .footer-brand .brand-dot {
   color:#f1d59f;
 }
+
+
+/* About page: use its assigned photograph as a full-page background.
+   The image remains visible behind every section, not only the hero. */
+body.about-page {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+body.about-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(135deg,rgba(13,29,48,.68),rgba(24,39,56,.58)),
+    url("assets/about-digital-network.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+body.about-page main {
+  background: transparent !important;
+}
+body.about-page .page-hero {
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(232,201,142,.55);
+}
+body.about-page main > .section {
+  background: rgba(248,246,239,.90) !important;
+  backdrop-filter: blur(3px);
+}
+body.about-page .skills-section {
+  background: rgba(230,237,231,.91) !important;
+}
+body.about-page .assignment-section {
+  background: rgba(247,244,236,.90) !important;
+}
+@media(max-width:700px) {
+  body.about-page::before {
+    background-position: center center;
+    background-attachment: scroll;
+  }
+  body.about-page .page-hero {
+    min-height: 72vh;
+  }
+}
