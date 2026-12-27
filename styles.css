@@ -678,3 +678,47 @@ body:not(.home-page) .page-hero .hero-intro {
   }
   .site-header .nav-links > a.nav-contact { margin-top: 8px; }
 }
+
+
+/* Distinct classic footer palettes for every standalone Sir Snow page */
+.home-page .site-footer {
+  background: linear-gradient(115deg,#14253a 0%,#203d5b 58%,#31566a 100%);
+  border-top-color:#e3c58f;
+}
+.about-page .site-footer {
+  background: linear-gradient(115deg,#30213f 0%,#563653 58%,#76506a 100%);
+  border-top-color:#d9b6c8;
+}
+.skills-page .site-footer {
+  background: linear-gradient(115deg,#17372f 0%,#285447 58%,#52715c 100%);
+  border-top-color:#c7d5a6;
+}
+.projects-page .site-footer {
+  background: linear-gradient(115deg,#3b2b1d 0%,#65472a 58%,#927044 100%);
+  border-top-color:#e6c27c;
+}
+.assignments-page .site-footer {
+  background: linear-gradient(115deg,#421f30 0%,#71364b 58%,#914e5d 100%);
+  border-top-color:#e7b6a9;
+}
+.contact-page .site-footer {
+  background: linear-gradient(115deg,#172f3c 0%,#24505a 58%,#397078 100%);
+  border-top-color:#e5d2a5;
+}
+body[class$="-page"] .site-footer::before {
+  width:6px;
+  background:linear-gradient(180deg,#fff4d7,#c6a466);
+}
+body[class$="-page"] .site-footer .brand-logo {
+  border-color:rgba(255,239,205,.9);
+  box-shadow:0 0 0 4px rgba(255,239,205,.12),0 8px 20px rgba(0,0,0,.28);
+}
+body[class$="-page"] .site-footer .footer-inner p,
+body[class$="-page"] .site-footer .footer-inner > span {
+  color:#fff4e4;
+}
+body[class$="-page"] .site-footer .footer-inner p strong,
+body[class$="-page"] .site-footer .footer-inner > span strong,
+body[class$="-page"] .site-footer .footer-brand .brand-dot {
+  color:#f1d59f;
+}
